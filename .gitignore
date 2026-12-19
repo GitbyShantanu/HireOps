@@ -22,5 +22,8 @@ htmlcov/
 # IDE and OS files
 .vscode/
 .idea/
+pyrefly.toml
 .DS_Store
 Thumbs.db
+logs/
+*.log

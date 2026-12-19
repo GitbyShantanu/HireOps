@@ -48,6 +48,7 @@ class CandidateCreate(BaseModel):
     role: CandidateRole
     department: CandidateDepartment
 
+    # mode="before" runs before type/Field checks so spaces-only strings fail min_length and emails lowercase before EmailStr.
     @field_validator("first_name", "last_name", mode="before")
     @classmethod
     def normalize_names(cls, value):
@@ -95,6 +96,7 @@ class CandidatePatch(BaseModel):
 
 
 class CandidateResponse(BaseModel):
+    # Allows Pydantic to read SQLAlchemy ORM attributes (candidate.id) instead of expecting a dict.
     model_config = ConfigDict(from_attributes=True)
 
     id: int
