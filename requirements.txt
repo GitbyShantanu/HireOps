@@ -6,3 +6,4 @@ python-dotenv
 pydantic[email]
 pytest
 httpx2
+alembic

@@ -2,8 +2,7 @@ import logging
 from fastapi import FastAPI, Depends, status
 
 from src.routers.candidates import candidate_router
-from src.database import Base, engine, get_db
-from src.models import candidate_model  # Import model so SQLAlchemy registers Candidate in Base.metadata before create_all() runs.
+from src.database import get_db
 from src.config.logger import setup_logging
 
 from sqlalchemy.orm import Session
@@ -14,8 +13,6 @@ setup_logging()
 logger = logging.getLogger(__name__) 
 logger.info("Starting HireOps .....")
 
-# Create database tables that do not exist yet.
-Base.metadata.create_all(bind=engine) 
 
 app = FastAPI(
     title="HireOps",

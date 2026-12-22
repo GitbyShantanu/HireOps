@@ -1,7 +1,12 @@
 from datetime import datetime
-from sqlalchemy import Integer, String, DateTime, func
-from sqlalchemy.orm import Mapped, mapped_column
+from typing import TYPE_CHECKING
+from sqlalchemy import Integer, String, DateTime, func, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from src.database import Base
+
+# Imported only for IDE type-checking (False at runtime, so no circular import crash).
+if TYPE_CHECKING:
+    from src.models.onboarding_task_model import OnboardingTask
 
 
 class Candidate(Base):
@@ -25,6 +30,13 @@ class Candidate(Base):
 
     status: Mapped[str] = mapped_column(String(20), default="INVITED", nullable=False)
 
+
+    created_by_id: Mapped[int | None] = mapped_column(
+        Integer,
+        ForeignKey("employees.id", ondelete="SET NULL"),
+        nullable=True 
+    )
+
     # server_default=func.now() delegates initial timestamp to Postgres DEFAULT NOW().
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -38,4 +50,11 @@ class Candidate(Base):
         server_default=func.now(),
         onupdate=func.now(),
         nullable=False,
+    )
+
+    # Relationship = fakt Python madhe candidate.tasks list direct access karayla (DB table madhe column banat nahi).
+    # back_populates="candidate" mhanje OnboardingTask class madhla 'candidate' attribute (table name nahi).
+    tasks: Mapped[list["OnboardingTask"]] = relationship(
+        back_populates="candidate",
+        cascade="all, delete-orphan"  # Python madhe candidate remove kela tar tyache tasks pan auto delete hotat.
     )
