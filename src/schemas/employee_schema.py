@@ -35,3 +35,8 @@ class EmployeeResponse(BaseModel):
     role: EmployeeRole
     department: CandidateDepartment
     created_at: datetime 
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"

@@ -1,7 +1,10 @@
+from src.routers.employees import emp_router
 import logging
 from fastapi import FastAPI, Depends, status
 
 from src.routers.candidates import candidate_router
+from src.routers.auth import auth_router
+from src.routers.tasks import task_router
 from src.database import get_db
 from src.config.logger import setup_logging
 
@@ -34,5 +37,7 @@ def health_check(db: Session = Depends(get_db)):
     return {"status":"ok", "database": "connected"} 
 
 
-app.include_router(candidate_router) 
-
+app.include_router(candidate_router)
+app.include_router(auth_router) 
+app.include_router(emp_router)
+app.include_router(task_router)

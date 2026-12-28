@@ -1,6 +1,7 @@
 from typing import Literal
 from datetime import datetime
 from pydantic import BaseModel, Field, ConfigDict, EmailStr, field_validator
+from src.schemas.task_schema import OnboardingTaskResponse
 
 
 CandidateStatus = Literal["INVITED", "DOCS_PENDING", "VERIFYING", "COMPLETED"]
@@ -107,5 +108,16 @@ class CandidateResponse(BaseModel):
     role: CandidateRole
     department: CandidateDepartment
     status: CandidateStatus
+    created_by_id: int | None 
+    tasks: list[OnboardingTaskResponse] = []  # Candidate che 0 tasks asel kinva field missing asel tar crash n hota default [] yete (Pydantic pratyek object la fresh list copy deto).
     created_at: datetime
     updated_at: datetime
+
+
+# Response schema for the list of candidates
+# The list of candidates is paginated, so we need to include the pagination metadata. 
+class CandidateListResponse(BaseModel):
+    total: int
+    limit: int
+    offset: int
+    items: list[CandidateResponse]
