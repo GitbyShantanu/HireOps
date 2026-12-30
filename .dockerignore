@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.git/
+.github/
+logs/
+*.log
+.pytest_cache/
+tests/
+README.md
+pyrefly.toml
